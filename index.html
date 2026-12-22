@@ -239,7 +239,18 @@
     .pie-legend-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
     .pie-legend-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
 
-    footer { text-align: center; padding: 3rem 1rem; color: var(--fg-subtle); font-size: 0.85rem; }
+    .religion-section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+    .religion-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .religion-section p { color: var(--fg-muted); max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.6; }
+    .religion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .religion-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: var(--transition); }
+    .religion-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .religion-name { font-size: 1rem; font-weight: 600; color: var(--fg); margin-bottom: 0.5rem; border-left: 4px solid var(--accent); padding-left: 0.75rem; }
+    .religion-core-concept { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+    .religion-key-figures { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.75rem; }
+    .religion-sources { font-size: 0.7rem; color: var(--fg-subtle); }
+    .religion-sources a { color: var(--accent); text-decoration: underline; font-size: 0.65rem; }
+
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .empty-state { text-align: center; padding: 4rem 2rem; color: var(--fg-muted); }
@@ -286,6 +297,7 @@
       <li><a href="#timeline"><span class="nav-icon">🗓</span>Timeline</a></li>
       <li><a href="#factors"><span class="nav-icon">📈</span>Factors Chart</a></li>
       <li><a href="#piechart"><span class="nav-icon">🍩</span>Pie Chart</a></li>
+      <li><a href="#religion"><span class="nav-icon">✝</span>Religion</a></li>
     </ul>
   </nav>
   <div class="nav-overlay" id="navOverlay"></div>
@@ -384,6 +396,21 @@
           <div><div class="chart-canvas-wrapper" style="height: 450px;"><canvas id="pieChart"></canvas></div></div>
           <div class="pie-legend" id="pieLegend"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== RELIGION & HUMAN EQUALITY SECTION ===== -->
+    <section class="religion-section" id="religion">
+      <div class="chart-header">
+        <h2>Which Religion Drove Human Equality? Evidence & Citations</h2>
+        <p>No single religion can be definitively identified as "the major" source of human equality. Multiple religious traditions independently developed concepts of equal moral worth. Below is the evidence for each, with verifiable primary sources.</p>
+      </div>
+      <div class="chart-wrapper">
+        <div class="religion-grid" id="religionGrid"></div>
+      </div>
+      <div class="section-divider" style="margin: 1rem 0;"></div>
+      <div style="max-width: 900px; margin: 0 auto; padding: 0 1rem;">
+        <p style="font-size: 0.85rem; color: var(--fg-muted); line-height: 1.6;"><strong>Summary:</strong> Christianity's <em>imago Dei</em> (Genesis 1:27) provided the most widely documented theological basis for universal human dignity in Western abolition and rights movements. Islam's <em>ummah</em> and Quran 49:13 established equality before God regardless of race/tribe. Buddhism's <em>sangha</em> and Ashoka's edicts rejected caste distinctions. Sikhism's Guru Nanak explicitly rejected caste hierarchy. Judaism's Genesis 1:27 and "love the stranger" (Leviticus 19:34) affirmed equal human worth. All contributed; no single religion monopolized the idea.</p>
       </div>
     </section>
 
@@ -808,7 +835,77 @@
   {name: "Intersectional/Identity-Based Rights", value: 5, color: "#ec4899", desc: "Overlapping oppressions (race, gender, sexuality, disability, caste, class); recognition as prerequisite", figures: "Crenshaw, Lorde, hooks, Butler, Sen, Nussbaum, disability rights"}
 ]};
 
-    // ===== STATE =====
+// ===== RELIGION DATA: Which religion drove human equality? =====
+const religionData = [
+  {
+    name: "Christianity",
+    color: "#3b82f6",
+    concept: "<em>Imago Dei</em> — every human made in God's image (Genesis 1:27). Equality before God, neighbor-love (Mark 12:31), abolition of slave trade, civil rights movement.",
+    figures: "William Wilberforce, Thomas Clarkson, Olaudah Equiano, Martin Luther King Jr., Eleanor Roosevelt, Desmond Tutu",
+    sources: [
+      {label: "Genesis 1:27 (Bible)", url: "https://www.biblegateway.com/passage/?search=Genesis+1%3A27"},
+      {label: "Wilberforce & Abolition", url: "https://www.parliament.uk/about/living-heritage/transformingsociety/tradeindustry/slavetrade/overview/abolitionact1807/"},
+      {label: "MLK - Letter from Birmingham Jail", url: "https://www.africa.upenn.edu/Articles_Gen/Letter_Birmingham.html"}
+    ]
+  },
+  {
+    name: "Islam",
+    color: "#059669",
+    concept: "<em>Ummah</em> — one community of believers. Quran 49:13: 'most noble is most righteous' regardless of race/tribe. Equality in prayer, Zakat, no compulsion in religion (2:256).",
+    figures: "Prophet Muhammad, Bilal ibn Rabah, Malcolm X, Muhammad Ali",
+    sources: [
+      {label: "Quran 49:13", url: "https://quran.com/49/13"},
+      {label: "Ummah concept", url: "https://plato.stanford.edu/entries/islam-ethics/"},
+      {label: "Malcolm X on Hajj", url: "https://www.malcolmx.com/speeches/mecah.html"}
+    ]
+  },
+  {
+    name: "Buddhism",
+    color: "#7c3aed",
+    concept: "All beings have Buddha-nature; compassion (karuna) for all suffering. Sangha open to all castes. Ashoka's edicts: moral equality, religious tolerance, hospitals for all.",
+    figures: "Buddha, Ashoka, Thich Nhat Hanh, Dalai Lama",
+    sources: [
+      {label: "Ashoka's Rock Edicts", url: "https://www.accesstoinsight.org/lib/authors/dhammika/wheel386.html"},
+      {label: "Buddha on caste", url: "https://plato.stanford.edu/entries/buddhism-ethics/"},
+      {label: "UNESCO - Ashoka", url: "https://whc.unesco.org/en/list/1210"}
+    ]
+  },
+  {
+    name: "Sikhism",
+    color: "#f59e0b",
+    concept: "Guru Nanak rejected caste hierarchy. Langar (community kitchen) — all eat together regardless of caste. 'Na ko bairi nahi bigana' — no one is my enemy or stranger (Guru Arjan).",
+    figures: "Guru Nanak, Guru Arjan, Guru Gobind Singh, Bhai Lallo",
+    sources: [
+      {label: "Guru Granth Sahib - Equality", url: "https://www.sikhiwiki.org/index.php/Equality_in_Sikhism"},
+      {label: "Langar tradition", url: "https://www.sikhnet.com/news/what-langar"},
+      {label: "Guru Nanak teachings", url: "https://www.sikhiwiki.org/index.php/Guru_Nanak"}
+    ]
+  },
+  {
+    name: "Judaism",
+    color: "#dc2626",
+    concept: "All humans created in God's image (Genesis 1:27). 'Love the stranger' (Leviticus 19:34). Prophetic tradition: justice for poor and oppressed. Tikkun olam (repair the world).",
+    figures: "Moses, Prophets (Amos, Isaiah), Maimonides, Abraham Joshua Heschel",
+    sources: [
+      {label: "Genesis 1:27 (Tanakh)", url: "https://www.sefaria.org/Genesis.1:27"},
+      {label: "Leviticus 19:34", url: "https://www.sefaria.org/Leviticus.19:34"},
+      {label: "Jewish Social Justice", url: "https://www.myjewishlearning.com/article/social-justice-in-judaism/"}
+    ]
+  },
+  {
+    name: "Hinduism",
+    color: "#ec4899",
+    concept: "Atman (soul) is same in all beings. Upanishads: 'Tat Tvam Asi' (Thou art that). Bhakti saints rejected caste. Reform movements (Arya Samaj, Ramakrishna Mission) promoted equality.",
+    figures: "Adi Shankara, Ramanuja, Kabir, Swami Vivekananda, Ram Mohan Roy",
+    sources: [
+      {label: "Upanishads - Tat Tvam Asi", url: "https://plato.stanford.edu/entries/indu-philosophy/"},
+      {label: "Bhakti movement equality", url: "https://www.britannica.com/topic/bhakti"},
+      {label: "Vivekananda on equality", url: "https://www.vivekananda.net/PDFBooks/CompleteWorksVol1.pdf"}
+    ]
+  }
+];
+
+// ===== STATE =====
     let filteredClaims = [...claims];
     let currentSort = 'num';
     let currentFilter = 'all';
@@ -1075,6 +1172,20 @@
       `).join('');
     }
 
+    // ===== RENDER RELIGION GRID =====
+    function renderReligion() {
+      document.getElementById('religionGrid').innerHTML = religionData.map(r => `
+        <div class="religion-card animate-in" style="border-left-color: ${r.color};">
+          <div class="religion-name">${r.name}</div>
+          <div class="religion-core-concept">${r.concept}</div>
+          <div class="religion-key-figures"><strong>Key figures:</strong> ${r.figures}</div>
+          <div class="religion-sources">
+            ${r.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join('  |  ')}
+          </div>
+        </div>
+      `).join('');
+    }
+
     // ===== RENDER FACTOR CARDS =====
     function renderFactorCards() {
       factorsGrid.innerHTML = factorsData.map(f => `
@@ -1091,7 +1202,7 @@
     const navLinks = document.getElementById('navLinks');
     const navToggle = document.getElementById('navToggle');
     const navOverlay = document.getElementById('navOverlay');
-    const sectionIds = ['claims', 'timeline', 'factors', 'piechart'];
+    const sectionIds = ['claims', 'timeline', 'factors', 'piechart', 'religion'];
 
     window.addEventListener('scroll', () => {
       if (window.scrollY > 80) topNav.classList.add('scrolled'); else topNav.classList.remove('scrolled');
@@ -1113,7 +1224,7 @@
     // ===== INIT =====
     function init() {
       renderFilters(); renderLegend(); updateStats(); applyFilters();
-      renderTimeline(); renderChart(); renderPieChart(); renderFactorCards();
+      renderTimeline(); renderChart(); renderPieChart(); renderFactorCards(); renderReligion();
       document.querySelectorAll('header > *').forEach((el, i) => { el.style.animationDelay = `${i * 0.1}s`; el.classList.add('animate-in'); });
       document.querySelectorAll('.stat-card').forEach((el, i) => { el.style.animationDelay = `${0.1 + i * 0.1}s`; el.classList.add('animate-in'); });
     }
