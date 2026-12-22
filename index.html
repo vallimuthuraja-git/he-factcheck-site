@@ -251,6 +251,31 @@
     .religion-sources { font-size: 0.7rem; color: var(--fg-subtle); }
     .religion-sources a { color: var(--accent); text-decoration: underline; font-size: 0.65rem; }
 
+    /* Religion timelines & charts */
+    .religion-timelines-section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+    .religion-timelines-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; margin-bottom: 0.5rem; }
+    .religion-timelines-section p { color: var(--fg-muted); max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.6; }
+    .religion-tabs-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .religion-tab { padding: 0.6rem 1.2rem; border: 1px solid var(--border); background: var(--bg-card); color: var(--fg-muted); border-radius: var(--radius); cursor: pointer; font-size: 0.85rem; transition: var(--transition); }
+    .religion-tab:hover { border-color: var(--border-strong); color: var(--fg); }
+    .religion-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .religion-content { max-width: 1000px; margin: 0 auto; }
+    .religion-detail { padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 2rem; }
+    .religion-detail h3 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--fg); }
+    .religion-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .religion-column h4 { font-size: 1rem; margin-bottom: 0.75rem; color: var(--fg); }
+    .religion-timeline { display: flex; flex-direction: column; gap: 1rem; }
+    .timeline-entry { padding: 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.5rem; border-left: 3px solid var(--accent); }
+    .timeline-date { font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+    .timeline-event { font-size: 0.85rem; color: var(--fg); margin-bottom: 0.25rem; }
+    .timeline-verse { font-size: 0.7rem; color: var(--fg-muted); font-style: italic; }
+    .religion-verses { display: flex; flex-direction: column; gap: 0.75rem; }
+    .verse-entry { padding: 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.5rem; }
+    .verse-ref { font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+    .verse-text { font-size: 0.8rem; color: var(--fg); margin-bottom: 0.25rem; line-height: 1.4; }
+    .verse-context { font-size: 0.7rem; color: var(--fg-muted); font-style: italic; }
+    canvas { max-width: 100%; height: auto !important; }
+
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .empty-state { text-align: center; padding: 4rem 2rem; color: var(--fg-muted); }
@@ -411,6 +436,25 @@
       <div class="section-divider" style="margin: 1rem 0;"></div>
       <div style="max-width: 900px; margin: 0 auto; padding: 0 1rem;">
         <p style="font-size: 0.85rem; color: var(--fg-muted); line-height: 1.6;"><strong>Summary:</strong> Christianity's <em>imago Dei</em> (Genesis 1:27) provided the most widely documented theological basis for universal human dignity in Western abolition and rights movements. Islam's <em>ummah</em> and Quran 49:13 established equality before God regardless of race/tribe. Buddhism's <em>sangha</em> and Ashoka's edicts rejected caste distinctions. Sikhism's Guru Nanak explicitly rejected caste hierarchy. Judaism's Genesis 1:27 and "love the stranger" (Leviticus 19:34) affirmed equal human worth. All contributed; no single religion monopolized the idea.</p>
+      </div>
+    </section>
+
+    <!-- ===== RELIGION TIMELINES & CHARTS ===== -->
+    <section class="religion-timelines-section">
+      <div class="chart-header">
+        <h2>Religion-Specific Timelines, Charts & Verses</h2>
+        <p>Select a religion to view its timeline of equality events, factor breakdown pie chart, bar chart values, and exact scripture verses with citations.</p>
+      </div>
+      <div class="religion-tabs-container">
+        <button class="religion-tab active" onclick="showReligion('christianity')" data-religion="christianity">✝ Christianity</button>
+        <button class="religion-tab" onclick="showReligion('islam')" data-religion="islam">☪ Islam</button>
+        <button class="religion-tab" onclick="showReligion('buddhism')" data-religion="buddhism">☸ Buddhism</button>
+        <button class="religion-tab" onclick="showReligion('sikhism')" data-religion="sikhism">☬ Sikhism</button>
+        <button class="religion-tab" onclick="showReligion('judaism')" data-religion="judaism">✡ Judaism</button>
+        <button class="religion-tab" onclick="showReligion('hinduism')" data-religion="hinduism">☪ Hinduism</button>
+      </div>
+      <div id="religionContent" class="religion-content">
+        <!-- Content loaded dynamically by showReligion() -->
       </div>
     </section>
 
@@ -905,7 +949,148 @@ const religionData = [
   }
 ];
 
-// ===== STATE =====
+    // ===== RELIGION-SPECIFIC DATA: Timelines, Pie Charts, Bar Charts, Verses =====
+    const religionTimelines = {
+      christianity: [
+        { date: "c. 30 CE", event: "Jesus teaches love of neighbor and equality before God", verse: "Mark 12:31; Matthew 22:39", source: "New Testament" },
+        { date: "c. 50 CE", event: "Paul: 'neither Jew nor Greek, slave nor free, male nor female'", verse: "Galatians 3:28", source: "New Testament" },
+        { date: "1787-1807", event: "Wilberforce & Clapham Sect lead British abolition movement", verse: "Genesis 1:27 (imago Dei)", source: "UK Parliament records" },
+        { date: "1865", event: "13th Amendment abolishes US slavery", verse: "Galatians 3:28", source: "US Constitution" },
+        { date: "1963", event: "MLK: 'I Have a Dream' — Christian vision of racial equality", verse: "Amos 5:24; Isaiah 40:4-5", source: "March on Washington speech" }
+      ],
+      islam: [
+        { date: "610 CE", event: "First revelation — all humans equal before Allah", verse: "Quran 96:1-5", source: "Quran" },
+        { date: "622 CE", event: "Hijra — formation of Ummah (one community)", verse: "Quran 49:13", source: "Quran" },
+        { date: "632 CE", event: "Farewell Sermon — 'No Arab has superiority over non-Arab'", verse: "Quran 49:13", source: "Sahih al-Bukhari; Sahih Muslim" },
+        { date: "1964", event: "Malcolm X's Hajj — equality in Muslim brotherhood", verse: "Quran 2:256; 49:13", source: "Malcolm X speeches" }
+      ],
+      buddhism: [
+        { date: "5th c. BCE", event: "Buddha teaches all beings can attain enlightenment", verse: "Dhammapada 129-130", source: "Pali Canon" },
+        { date: "3rd c. BCE", event: "Ashoka's Rock Edicts — moral equality, religious tolerance", verse: "Ashoka's Rock Edict XII", source: "Ashoka's Edicts" },
+        { date: "5th c. CE", event: "Nalanda University — open to all castes and nationalities", verse: "Sangha equality principle", source: "Chinese pilgrim records" },
+        { date: "1956", event: "Ambedkar converts to Buddhism with 500,000 followers", verse: "Buddha's rejection of caste", source: "Indian history" }
+      ],
+      sikhism: [
+        { date: "1469", event: "Guru Nanak born — 'Na ko bairi nahi bigana'", verse: "Guru Granth Sahib Ang 1295", source: "Guru Granth Sahib" },
+        { date: "1581", event: "Guru Arjan institutionalizes Langar (community kitchen)", verse: "Guru Granth Sahib Ang 1244", source: "Guru Granth Sahib" },
+        { date: "1699", event: "Guru Gobind Singh founds Khalsa — casteless brotherhood", verse: "Guru Granth Sahib Ang 349", source: "Sikh history" },
+        { date: "19th-20th c.", event: "Singh Sabha reform movement — caste equality", verse: "Guru Nanak's teachings", source: "Sikh reform records" }
+      ],
+      judaism: [
+        { date: "1200s BCE", event: "Exodus — liberation from oppression", verse: "Exodus 1:1-15:21", source: "Tanakh" },
+        { date: "8th c. BCE", event: "Prophets demand justice for poor and oppressed", verse: "Amos 5:24; Isaiah 1:17", source: "Tanakh" },
+        { date: "1100s CE", event: "Maimonides — all humans created in God's image", verse: "Genesis 1:27", source: "Mishneh Torah" },
+        { date: "1960s", event: "Abraham Joshua Heschel — civil rights movement", verse: "Leviticus 19:34", source: "Selma march records" }
+      ],
+      hinduism: [
+        { date: "1500-1000 BCE", event: "Upanishads teach Atman — same soul in all beings", verse: "Chandogya Upanishad 6.8.7 (Tat Tvam Asi)", source: "Upanishads" },
+        { date: "500 BCE-500 CE", event: "Bhagavad Gita — sages see all beings equally", verse: "Bhagavad Gita 5.18", source: "Mahabharata" },
+        { date: "12th-17th c.", event: "Bhakti saints reject caste — Kabir, Ravidas, Namdev", verse: "Bhakti poetry", source: "Bhakti movement texts" },
+        { date: "1950", event: "Indian Constitution abolishes untouchability (Ambedkar)", verse: "Article 17; Tat Tvam Asi", source: "Constitution of India" }
+      ]
+    };
+
+    const religionPieData = {
+      christianity: [
+        { name: "Imago Dei (Gen 1:27)", value: 40 },
+        { name: "Neighbor-love (Mark 12:31)", value: 25 },
+        { name: "Abolition movement", value: 20 },
+        { name: "Civil rights movement", value: 15 }
+      ],
+      islam: [
+        { name: "Ummah (Quran 49:13)", value: 35 },
+        { name: "No compulsion (Quran 2:256)", value: 30 },
+        { name: "Social justice (Zakat)", value: 20 },
+        { name: "Prophet's example", value: 15 }
+      ],
+      buddhism: [
+        { name: "Buddha-nature (all equal)", value: 30 },
+        { name: "Compassion (karuna)", value: 25 },
+        { name: "Sangha (caste-blind)", value: 25 },
+        { name: "Ashoka's edicts", value: 20 }
+      ],
+      sikhism: [
+        { name: "Langar (community kitchen)", value: 30 },
+        { name: "No caste (Guru Granth Sahib)", value: 25 },
+        { name: "Khalsa equality", value: 25 },
+        { name: "Guru Nanak's teachings", value: 20 }
+      ],
+      judaism: [
+        { name: "Imago Dei (Gen 1:27)", value: 35 },
+        { name: "Love stranger (Lev 19:34)", value: 25 },
+        { name: "Prophetic justice", value: 20 },
+        { name: "Tikkun olam", value: 20 }
+      ],
+      hinduism: [
+        { name: "Atman equality (Tat Tvam Asi)", value: 30 },
+        { name: "Bhakti movement", value: 25 },
+        { name: "Upanishadic wisdom", value: 25 },
+        { name: "Modern reform", value: 20 }
+      ]
+    };
+
+    const religionBarData = {
+      christianity: { labels: ["Imago Dei", "Neighbor-love", "Abolition", "Civil Rights"], values: [40, 25, 20, 15] },
+      islam: { labels: ["Ummah", "No Compulsion", "Social Justice", "Prophet's Example"], values: [35, 30, 20, 15] },
+      buddhism: { labels: ["Buddha-nature", "Compassion", "Sangha Equality", "Ashoka Edicts"], values: [30, 25, 25, 20] },
+      sikhism: { labels: ["Langar", "No Caste", "Khalsa Equality", "Guru Teachings"], values: [30, 25, 25, 20] },
+      judaism: { labels: ["Imago Dei", "Love Stranger", "Prophetic Justice", "Tikkun Olam"], values: [35, 25, 20, 20] },
+      hinduism: { labels: ["Atman Equality", "Bhakti", "Upanishads", "Modern Reform"], values: [30, 25, 25, 20] }
+    };
+
+    const religionVerses = {
+      christianity: [
+        { verse: "Genesis 1:27", text: "So God created mankind in his own image, in the image of God he created them; male and female he created them.", context: "Imago Dei — all humans bear God's image" },
+        { verse: "Galatians 3:28", text: "There is neither Jew nor Gentile, neither slave nor free, nor is there male and female, for you are all one in Christ Jesus.", context: "Equality in Christ — no social distinctions" },
+        { verse: "Mark 12:31", text: "Love your neighbor as yourself.", context: "Universal neighbor-love command" },
+        { verse: "Matthew 22:39", text: "Love your neighbor as yourself.", context: "Second greatest commandment" }
+      ],
+      islam: [
+        { verse: "Quran 49:13", text: "O mankind, indeed We have created you from male and female and made you peoples and tribes that you may know one another. Indeed, the most noble of you in the sight of Allah is the most righteous.", context: "Equality before Allah — nobility through righteousness, not race/tribe" },
+        { verse: "Quran 2:256", text: "There shall be no compulsion in [acceptance of] the religion.", context: "Religious freedom and equality" },
+        { verse: "Quran 4:1", text: "O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women.", context: "All humans from one soul — common origin" }
+      ],
+      buddhism: [
+        { verse: "Dhammapada 129-130", text: "All tremble at violence; all fear death. Putting oneself in the place of another, one should not kill or cause another to kill.", context: "Universal empathy — all beings fear suffering" },
+        { verse: "Ashoka's Rock Edict XII", text: "One should not honor only one's own religion and condemn others.", context: "Religious tolerance and equality" },
+        { verse: "Dhammapada 5", text: "Hatred does not cease by hatred, but only by love; this is the eternal rule.", context: "Love overcomes division" }
+      ],
+      sikhism: [
+        { verse: "Guru Granth Sahib Ang 349", text: "Na ko bairi nahi bigana — No one is my enemy, no one is a stranger.", context: "Universal brotherhood — no enemies, no strangers" },
+        { verse: "Guru Granth Sahib Ang 1295", text: "Recognize the Lord's light within all, and do not consider social class or status.", context: "Divine light in all — beyond caste/status" },
+        { verse: "Guru Granth Sahib Ang 83", text: "The Lord Himself is the Creator; He created all beings. There is no caste in the next world.", context: "No caste in God's creation" }
+      ],
+      judaism: [
+        { verse: "Genesis 1:27", text: "So God created mankind in his own image, in the image of God he created them; male and female he created them.", context: "All humans bear God's image" },
+        { verse: "Leviticus 19:34", text: "The stranger who resides with you shall be to you as the citizen among you; you shall love the stranger as yourself.", context: "Equal treatment of strangers/immigrants" },
+        { verse: "Deuteronomy 10:18-19", text: "He defends the cause of the fatherless and the widow, and loves the foreigner residing among you... And you are to love those who are foreigners.", context: "God's justice for the marginalized" }
+      ],
+      hinduism: [
+        { verse: "Chandogya Upanishad 6.8.7", text: "Tat Tvam Asi — Thou art that.", context: "The individual soul (Atman) is identical with universal reality" },
+        { verse: "Bhagavad Gita 5.18", text: "The humble sages, by virtue of true knowledge, see with equal vision a learned Brahmin, a cow, an elephant, a dog, and a dog-eater.", context: "Equal vision — sages see all beings equally" },
+        { verse: "Rig Veda 1.164.46", text: "Indra is Varuna, Mitra, Agni... to what is One, sages give many names.", context: "Many paths, one truth" }
+      ]
+    };
+
+    const religionColors = {
+      christianity: "#3b82f6",
+      islam: "#059669",
+      buddhism: "#7c3aed",
+      sikhism: "#f59e0b",
+      judaism: "#dc2626",
+      hinduism: "#ec4899"
+    };
+
+    const religionNames = {
+      christianity: "Christianity",
+      islam: "Islam",
+      buddhism: "Buddhism",
+      sikhism: "Sikhism",
+      judaism: "Judaism",
+      hinduism: "Hinduism"
+    };
+
+    // ===== STATE =====
     let filteredClaims = [...claims];
     let currentSort = 'num';
     let currentFilter = 'all';
@@ -1186,6 +1371,127 @@ const religionData = [
       `).join('');
     }
 
+    // ===== RELIGION CONTENT RENDERING =====
+    function renderReligionTimeline(religion) {
+      const timeline = religionTimelines[religion];
+      const name = religionNames[religion];
+      const color = religionColors[religion];
+      const verses = religionVerses[religion];
+
+      const timelineHTML = timeline.map((e, i) => `
+        <div class="timeline-entry" style="border-left-color: ${color};">
+          <div class="timeline-date">${e.date}</div>
+          <div class="timeline-event">${e.event}</div>
+          <div class="timeline-verse"><strong>Verse:</strong> ${e.verse} — ${e.source}</div>
+        </div>
+      `).join('');
+
+      const versesHTML = verses.map(v => `
+        <div class="verse-entry">
+          <div class="verse-ref">${v.verse}</div>
+          <div class="verse-text">${v.text}</div>
+          <div class="verse-context">${v.context}</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="religion-detail" id="religion-${religion}" ${religion !== 'christianity' ? 'style="display:none"' : ''}>
+          <h3>${name}</h3>
+          <div class="religion-layout">
+            <div class="religion-column">
+              <h4>Timeline of Equality Events</h4>
+              <div class="religion-timeline">${timelineHTML}</div>
+            </div>
+            <div class="religion-column">
+              <h4>Pie Chart — Factor Breakdown</h4>
+              <canvas id="pie-${religion}" width="300" height="300"></canvas>
+            </div>
+          </div>
+          <div class="religion-layout">
+            <div class="religion-column">
+              <h4>Bar Chart — Factor Values</h4>
+              <canvas id="bar-${religion}" width="400" height="250"></canvas>
+            </div>
+            <div class="religion-column">
+              <h4>Key Verses</h4>
+              <div class="religion-verses">${versesHTML}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showReligion(religion) {
+      document.querySelectorAll('.religion-tab').forEach(t => {
+        t.classList.remove('active');
+        if (t.dataset.religion === religion) t.classList.add('active');
+      });
+      document.querySelectorAll('.religion-detail').forEach(d => d.style.display = 'none');
+      const active = document.getElementById(`religion-${religion}`);
+      if (active) active.style.display = 'block';
+      renderReligionCharts(religion);
+    }
+
+    function renderReligionCharts(religion) {
+      const color = religionColors[religion];
+      const pie = religionPieData[religion];
+      const bar = religionBarData[religion];
+
+      const pieCtx = document.getElementById(`pie-${religion}`);
+      if (pieCtx && typeof Chart !== 'undefined') {
+        new Chart(pieCtx.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: pie.map(p => p.name),
+            datasets: [{
+              data: pie.map(p => p.value),
+              backgroundColor: pie.map((p, i) => {
+                const hues = ['#3b82f6', '#059669', '#7c3aed', '#f59e0b', '#dc2626', '#ec4899', '#10b981', '#f97316'];
+                return hues[i % hues.length];
+              }),
+              borderColor: '#ffffff',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { size: 10 } } },
+              title: { display: true, text: 'Factor Breakdown', font: { size: 12 } }
+            }
+          }
+        });
+      }
+
+      const barCtx = document.getElementById(`bar-${religion}`);
+      if (barCtx && typeof Chart !== 'undefined') {
+        new Chart(barCtx.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: bar.labels,
+            datasets: [{
+              label: religionNames[religion],
+              data: bar.values,
+              backgroundColor: color,
+              borderColor: color,
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { display: false },
+              title: { display: true, text: 'Factor Values', font: { size: 12 } }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 50, ticks: { font: { size: 10 } } },
+              x: { ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      }
+    }
+
     // ===== RENDER FACTOR CARDS =====
     function renderFactorCards() {
       factorsGrid.innerHTML = factorsData.map(f => `
@@ -1225,6 +1531,8 @@ const religionData = [
     function init() {
       renderFilters(); renderLegend(); updateStats(); applyFilters();
       renderTimeline(); renderChart(); renderPieChart(); renderFactorCards(); renderReligion();
+      document.getElementById('religionContent').innerHTML = ['christianity','islam','buddhism','sikhism','judaism','hinduism'].map(r => renderReligionTimeline(r)).join('');
+      showReligion('christianity');
       document.querySelectorAll('header > *').forEach((el, i) => { el.style.animationDelay = `${i * 0.1}s`; el.classList.add('animate-in'); });
       document.querySelectorAll('.stat-card').forEach((el, i) => { el.style.animationDelay = `${0.1 + i * 0.1}s`; el.classList.add('animate-in'); });
     }
