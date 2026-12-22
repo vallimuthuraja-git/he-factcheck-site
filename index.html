@@ -504,9 +504,9 @@
       { num: 102, timestamp: "46:29", claim: "Shourie attack on missionaries led to Rajya Sabha membership July 1998", assessment: "Partly True", assessmentClass: "partly", score: 6.5, explanation: "Shourie's anti-missionary stance aligned with BJP/Hindutva; nominated to Rajya Sabha July 1998. Causal link ('led to') is interpretive; nomination was political.", category: "causal", citations: [{label:"Rajya Sabha Records",url:"https://cms.rajyasabha.nic.in/documents/Members/1628692669169.02_s.pdf"},{label:"Political Analysis",url:"https://en.wikipedia.org/wiki/Arun_Shourie"}] },
       { num: 103, timestamp: "46:29", claim: "Graham Staines burnt alive six months later January 1999", assessment: "True", assessmentClass: "true", score: 10, explanation: "Staines murdered night of 22–23 Jan 1999 (~6 months after July 1998). Verified.", category: "factual", citations: [{label:"Wikipedia",url:"https://en.wikipedia.org/wiki/Graham_Staines"},{label:"Rediff",url:"https://in.rediff.com/news/1999/jan/23oris.htm"},{label:"The Hindu",url:"https://www.thehindu.com/news/national/25th-anniversary-of-graham-staines-murder-to-be-observed-in-odisha-on-jan-22/article67759614.ece"}] },
       { num: 104, timestamp: "46:29", claim: "Shourie made minister October 1999", assessment: "True", assessmentClass: "true", score: 9.5, explanation: "Shourie became Minister of State Nov 1999 (Statistics, Administrative Reforms). 'October 1999' is close approximation.", category: "factual", citations: [{label:"Rajya Sabha Biographical Sketch",url:"https://cms.rajyasabha.nic.in/documents/Members/1628692669169.02_s.pdf"}] }
- 
+];
 
-const timelineData = [
+    const timelineData = [
       {
         date: "c. 1754 BCE",
         title: "Code of Hammurabi — First Written Legal Equality Principle",
@@ -722,9 +722,9 @@ const timelineData = [
           {label:"SDG 10 Targets",url:"https://sdgs.un.org/goals/goal10",primary:true}
         ]
       }
- 
+];
 
-const factorsData = [
+    const factorsData = [
       {
         name: "Religious/Moral Universalism",
         color: "#8b5cf6",
@@ -796,9 +796,8 @@ const factorsData = [
           {year: 1979, value: 5}, {year: 1990, value: 15}, {year: 2006, value: 25}, {year: 2015, value: 35}
         ]
       }
- 
+];
 
-    // ===== PIE CHART DATA (major to minor) =====
     const pieData = {factors: [
   {name: "Moral/Religious Universalism", value: 28, color: "#8b5cf6", desc: "Imago Dei, karma/dharma, Buddhist compassion, Islamic ummah, Sikh equality — moral worth independent of caste/status/gender", figures: "Hammurabi, Ashoka, Jesus, Paul, Aquinas, Nanak, Gandhi"},
   {name: "Legal/Constitutional Rights", value: 22, color: "#00d4aa", desc: "Rule of law, due process, bills of rights, judicial review, constitutional equality, affirmative action", figures: "Magna Carta barons, Coke, Locke, Jefferson, Madison, Ambedkar, Roosevelt"},
@@ -807,7 +806,7 @@ const factorsData = [
   {name: "Labour & Economic Rights", value: 10, color: "#22d3ee", desc: "8-hour day, collective bargaining, minimum wage, social security, workplace non-discrimination", figures: "Marx, Engels, Webb, Roosevelt, ILO founders, Mandela, Chavez"},
   {name: "Anti-Colonial & Self-Determination", value: 7, color: "#a855f7", desc: "National sovereignty as equality of nations, racial equality, cultural dignity, post-colonial constitutions", figures: "Gandhi, Nehru, Nkrumah, Mandela, Ho Chi Minh, Ambedkar, Fanon"},
   {name: "Intersectional/Identity-Based Rights", value: 5, color: "#ec4899", desc: "Overlapping oppressions (race, gender, sexuality, disability, caste, class); recognition as prerequisite", figures: "Crenshaw, Lorde, hooks, Butler, Sen, Nussbaum, disability rights"}
-]}; pioneered mass mobilization; proved abolition achievable", "figures": "Equiano, Clarkson, Wilberforce, Douglass, Tubman, Lincoln, Toussaint"}, {"name": "Suffrage & Democratic Expansion", "value": 15, "color": "#ef4444", "desc": "Universal franchise, women's vote, colonial self-determination, civil rights voting", "figures": "Lilburne, Stanton, Pankhurst, Gandhi, Mandela, King, Ambedkar"}, {"name": "Labour & Economic Rights", "value": 10, "color": "#22d3ee", "desc": "8-hour day, collective bargaining, minimum wage, social security, workplace non-discrimination", "figures": "Marx, Engels, Webb, Roosevelt, ILO founders, Mandela, Chavez"}, {"name": "Anti-Colonial & Self-Determination", "value": 7, "color": "#a855f7", "desc": "National sovereignty as equality of nations, racial equality, cultural dignity, post-colonial constitutions", "figures": "Gandhi, Nehru, Nkrumah, Mandela, Ho Chi Minh, Ambedkar, Fanon"}, {"name": "Intersectional/Identity-Based Rights", "value": 5, "color": "#ec4899", "desc": "Overlapping oppressions (race, gender, sexuality, disability, caste, class); recognition as prerequisite", "figures": "Crenshaw, Lorde, hooks, Butler, Sen, Nussbaum, disability rights"}]};
+]};
 
     // ===== STATE =====
     let filteredClaims = [...claims];
