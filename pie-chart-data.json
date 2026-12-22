@@ -1,0 +1,53 @@
+{
+  "factors": [
+    {
+      "name": "Moral/Religious Universalism",
+      "value": 28,
+      "color": "#8b5cf6",
+      "desc": "Imago Dei, karma/dharma, Buddhist compassion, Islamic ummah, Sikh equality \u2014 moral worth independent of caste/status/gender",
+      "figures": "Hammurabi, Ashoka, Jesus, Paul, Aquinas, Nanak, Gandhi"
+    },
+    {
+      "name": "Legal/Constitutional Rights",
+      "value": 22,
+      "color": "#00d4aa",
+      "desc": "Rule of law, due process, bills of rights, judicial review, constitutional equality, affirmative action",
+      "figures": "Magna Carta barons, Coke, Locke, Jefferson, Madison, Ambedkar, Roosevelt"
+    },
+    {
+      "name": "Anti-Slavery & Human Rights Movements",
+      "value": 18,
+      "color": "#f59e0b",
+      "desc": "First global human rights campaign; pioneered mass mobilization; proved abolition achievable",
+      "figures": "Equiano, Clarkson, Wilberforce, Douglass, Tubman, Lincoln, Toussaint"
+    },
+    {
+      "name": "Suffrage & Democratic Expansion",
+      "value": 15,
+      "color": "#ef4444",
+      "desc": "Universal franchise, women's vote, colonial self-determination, civil rights voting",
+      "figures": "Lilburne, Stanton, Pankhurst, Gandhi, Mandela, King, Ambedkar"
+    },
+    {
+      "name": "Labour & Economic Rights",
+      "value": 10,
+      "color": "#22d3ee",
+      "desc": "8-hour day, collective bargaining, minimum wage, social security, workplace non-discrimination",
+      "figures": "Marx, Engels, Webb, Roosevelt, ILO founders, Mandela, Chavez"
+    },
+    {
+      "name": "Anti-Colonial & Self-Determination",
+      "value": 7,
+      "color": "#a855f7",
+      "desc": "National sovereignty as equality of nations, racial equality, cultural dignity, post-colonial constitutions",
+      "figures": "Gandhi, Nehru, Nkrumah, Mandela, Ho Chi Minh, Ambedkar, Fanon"
+    },
+    {
+      "name": "Intersectional/Identity-Based Rights",
+      "value": 5,
+      "color": "#ec4899",
+      "desc": "Overlapping oppressions (race, gender, sexuality, disability, caste, class); recognition as prerequisite",
+      "figures": "Crenshaw, Lorde, hooks, Butler, Sen, Nussbaum, disability rights"
+    }
+  ]
+}

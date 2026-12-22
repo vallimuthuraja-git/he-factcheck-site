@@ -1,0 +1,41 @@
+{
+  "source": "Dr Vishal Mangalwadi lecture: Why Hindus Supported British Colonialism? (YouTube xmAgTygUs60)",
+  "total_claims": 104,
+  "overall_average_score": 6.2,
+  "distribution": {
+    "true_high_confidence": 56,
+    "partly_true": 24,
+    "debatable_interpretive": 23,
+    "unverified": 1
+  },
+  "claims": [
+    {"num": 1, "timestamp": "0:00", "claim": "Arun Shourie wrote Missionaries in India (1994) and Harvesting Our Souls (2000)", "assessment": "True", "score": 10, "category": "factual", "sources": ["Wikipedia", "Goodreads"]},
+    {"num": 6, "timestamp": "1:32", "claim": "Graham Staines and his two sons were burned alive in January 1999", "assessment": "True", "score": 10, "category": "factual", "sources": ["Wikipedia", "Rediff 1999", "The Hindu 2024", "Court records"]},
+    {"num": 14, "timestamp": "4:49", "claim": "At least 70,000 Indian soldiers died in WWI (1914-1919)", "assessment": "True", "score": 9, "category": "factual", "sources": ["CWGC (74,048)", "India Gate records"]},
+    {"num": 15, "timestamp": "5:00", "claim": "87,000 Indian soldiers died defending the British Empire in WWII (1939-1945)", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["CWGC (87,026)"]},
+    {"num": 18, "timestamp": "5:38", "claim": "31 Indian princes financed the hospital ship Loyalty in WWI for half a million pounds", "assessment": "True", "score": 9, "category": "factual", "sources": ["Hansard Oct 1915", "Kumar & Markovits (2021)", "Wartime Memories Project"]},
+    {"num": 22, "timestamp": "7:18", "claim": "The Bengal army unit had strong reasons to revolt, while Madras and Bombay units largely stayed loyal", "assessment": "True", "score": 9, "category": "factual", "sources": ["National Army Museum", "Wikipedia - Causes of 1857"]},
+    {"num": 27, "timestamp": "8:48", "claim": "Maharaja Jayajirao Scindia of Gwalior opposed Rani Lakshmibai and Tatya Tope", "assessment": "True", "score": 9, "category": "factual", "sources": ["Wikipedia", "Edgepedia"]},
+    {"num": 33, "timestamp": "11:35", "claim": "Maharaja Narendra Singh of Patiala was a major British ally in 1857", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Phulkian dynasty records", "Russell dispatches", "academia.edu"]},
+    {"num": 37, "timestamp": "13:38", "claim": "Nizam Afzal-ud-Daulah of Hyderabad suppressed anti-British uprisings like Turrebaz Khan's", "assessment": "True", "score": 9, "category": "factual", "sources": ["Telangana history", "British Residency records"]},
+    {"num": 38, "timestamp": "14:09", "claim": "Nawab Sikandar Begum of Bhopal refused Rani Lakshmibai and aided the British", "assessment": "True", "score": 9, "category": "factual", "sources": ["Bhopal State records", "Wikisource", "MP govt Swaraj Sansthan"]},
+    {"num": 44, "timestamp": "18:11", "claim": "As late as 1888, a speaker at Cambridge said there is not and never was an Indian", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Strachey 'India' (1888)", "Scroll.in", "Cambridge Core", "Guha"]},
+    {"num": 45, "timestamp": "18:36", "claim": "B. R. Ambedkar warned that viewing India as already a nation was a great delusion", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Constituent Assembly transcript (SCI.gov.in)", "Bar & Bench"]},
+    {"num": 49, "timestamp": "23:50", "claim": "Wealthy merchants and bankers (like Munshi Jeevanlal, Baijnath, and Gokuldas Parikh) aided or favored British stability", "assessment": "True", "score": 8.5, "category": "factual", "sources": ["British Library IOR", "Tirthankar Roy LSE", "Mathura memoir"]},
+    {"num": 56, "timestamp": "36:06", "claim": "The Charter Act of 1833 and Queen Victoria's 1858 Proclamation promised non-discrimination/impartial law", "assessment": "True", "score": 8.5, "category": "factual", "sources": ["Charter Act 1833 text", "Wikisource Proclamation 1858", "Hansard"]},
+    {"num": 61, "timestamp": "0:38", "claim": "Arun Shourie was made a member of Rajya Sabha in July 1998", "assessment": "True", "score": 10, "category": "factual", "sources": ["Rajya Sabha official website", "Wikipedia"]},
+    {"num": 66, "timestamp": "24:22", "claim": "Munshi Jeevan Lal ran a network of informers for the British", "assessment": "True", "score": 9, "category": "factual", "sources": ["British Library IOR", "Rana Safvi blog", "Jeewan Lal Traitor of Mutiny"]},
+    {"num": 67, "timestamp": "24:22", "claim": "Missar Baijnath received official British recognition for services during 1857 rebellion", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["British Library IOR/L/PS/6/495", "IOR/L/PS/6/461", "archive.org"]},
+    {"num": 75, "timestamp": "32:19", "claim": "Phule described caste oppression as religiously enforced slavery in Gulamgiri (1873)", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Gulamgiri text", "Phule scholarship"]},
+    {"num": 78, "timestamp": "33:02", "claim": "Ambedkar participated in round table conferences in London", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Round Table Conference records", "Ambedkar biographies"]},
+    {"num": 79, "timestamp": "33:41", "claim": "Ambedkar served as labor member of Viceroy's executive council from 1942-1946", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Ambedkar biographies", "Government of India records"]},
+    {"num": 82, "timestamp": "35:53", "claim": "Charter Act of 1833 declared no Indian should be barred from office by religion, birth, descent, or color", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Charter Act 1833 text", "GKToday", "JMC.edu"]},
+    {"num": 83, "timestamp": "35:53", "claim": "Queen Victoria's 1858 Proclamation promised all Indian subjects equal and protected impartially by law", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Wikisource", "Cambridge Core", "British Library"]},
+    {"num": 85, "timestamp": "37:29", "claim": "Tilak popularized 'independence is my birthright' slogan", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Tilak biographies", "Home Rule Movement records"]},
+    {"num": 87, "timestamp": "38:03", "claim": "Gandhi became president of All India Home Rule League in 1920", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Home Rule League records", "Gandhi biographies"]},
+    {"num": 88, "timestamp": "38:03", "claim": "Congress accepted Nehru's goal of complete independence only in 1929", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Congress session records", "Purna Swaraj Wikipedia"]},
+    {"num": 95, "timestamp": "42:54", "claim": "Syama Prasad Mookerjee served in Bengal's coalition government in 1942", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Mookerjee Wikipedia", "Quit India Movement Wikipedia"]},
+    {"num": 96, "timestamp": "42:54", "claim": "Mookerjee wrote letter to governor of Bengal on July 26, 1942 arguing Quit India movement should be countered", "assessment": "True", "score": 9.5, "category": "factual", "sources": ["Mookerjee Wikipedia", "Counterview archives", "Quit India Wikipedia"]},
+    {"num": 103, "timestamp": "46:29", "claim": "Graham Staines burnt alive six months later January 1999", "assessment": "True", "score": 10, "category": "factual", "sources": ["Wikipedia", "Rediff", "The Hindu"]}
+  ]
+}
