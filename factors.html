@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factors — Human Equality Factcheck</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .factor-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; transition: var(--transition); }
+    .factor-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .factor-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .factor-desc { font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+    .factor-key-figures { font-size: 0.8rem; color: var(--accent); }
+    .factor-data { font-size: 0.75rem; color: var(--fg-subtle); margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="material-icons">balance</span>
+      Human Equality Factcheck
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="material-icons">home</span>Home</a></li>
+      <li><a href="claims.html"><span class="material-icons">fact_check</span>Claims</a></li>
+      <li><a href="timeline.html"><span class="material-icons">timeline</span>Timeline</a></li>
+      <li><a href="factors.html" class="active"><span class="material-icons">bar_chart</span>Factors</a></li>
+      <li><a href="piechart.html"><span class="material-icons">pie_chart</span>Pie Chart</a></li>
+      <li><a href="religion.html"><span class="material-icons">church</span>Religion</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="chart-header">
+      <h2>Cumulative Factor Chart</h2>
+      <p>7 categories of what drove the concept of human equality, with key figures and data points.</p>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="factorsChart" height="300"></canvas>
+    </div>
+
+    <div id="factorCards">
+      <!-- Factor cards rendered by JS -->
+    </div>
+  </div>
+
+  <footer>
+    <p>Factors analysis: 7 categories derived from historical, theological, legal, and social evidence.</p>
+  </footer>
+
+  <script src="shared-data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render factors chart
+      const ctx = document.getElementById('factorsChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: factorsData.map(f => f.name),
+          datasets: [{
+            label: 'Factor Weight (%)',
+            data: factorsData.map(f => f.weight || 0),
+            backgroundColor: factorsData.map(f => f.color),
+            borderColor: factorsData.map(f => f.color),
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: 'Equality Factors by Weight', font: { size: 14 } }
+          },
+          scales: {
+            x: { beginAtZero: true, max: 30, ticks: { font: { size: 10 } } },
+            y: { ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      // Render factor cards
+      const cards = document.getElementById('factorCards');
+      cards.innerHTML = factorsData.map(f => `
+        <div class="factor-card">
+          <div class="factor-name" style="border-left: 4px solid ${f.color}; padding-left: 0.75rem;">${f.name}</div>
+          <div class="factor-desc">${f.description}</div>
+          <div class="factor-key-figures"><strong>Key figures:</strong> ${f.keyFigures}</div>
+          <div class="factor-data">${(f.dataPoints || []).join(' • ')}</div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

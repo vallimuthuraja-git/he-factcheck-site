@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timeline — Human Equality Factcheck</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .timeline-container { position: relative; padding: 2rem 0; }
+    .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--border); transform: translateX(-50%); }
+    .timeline-item { position: relative; margin-bottom: 2rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
+    .timeline-item::before { content: ''; position: absolute; left: 50%; top: 1.5rem; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; transform: translateX(-50%); }
+    .timeline-date { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+    .timeline-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .timeline-desc { font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+    .timeline-sources { font-size: 0.75rem; color: var(--fg-subtle); margin-top: 0.5rem; }
+    .timeline-sources a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="material-icons">balance</span>
+      Human Equality Factcheck
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="material-icons">home</span>Home</a></li>
+      <li><a href="claims.html"><span class="material-icons">fact_check</span>Claims</a></li>
+      <li><a href="timeline.html" class="active"><span class="material-icons">timeline</span>Timeline</a></li>
+      <li><a href="factors.html"><span class="material-icons">bar_chart</span>Factors</a></li>
+      <li><a href="piechart.html"><span class="material-icons">pie_chart</span>Pie Chart</a></li>
+      <li><a href="religion.html"><span class="material-icons">church</span>Religion</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="chart-header">
+      <h2>Timeline of Human Equality</h2>
+      <p>22 key milestones from 1754 BCE to 2015 CE — the birth and evolution of the concept of human equality.</p>
+    </div>
+
+    <div class="chart-wrapper">
+      <div id="timelineContainer" class="timeline-container">
+        <!-- Timeline rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Timeline sources: Primary texts (Hammurabi Code, Magna Carta, US Declaration, French Declaration, UDHR), Stanford Encyclopedia of Philosophy, Oxford Bibliographies, peer-reviewed histories.</p>
+  </footer>
+
+  <script src="shared-data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('timelineContainer');
+      if (typeof timelineData !== 'undefined') {
+        container.innerHTML = timelineData.map((t, i) => `
+          <div class="timeline-item">
+            <div class="timeline-date">${t.date}</div>
+            <div class="timeline-title">${t.title}</div>
+            <div class="timeline-desc">${t.desc}</div>
+            <div class="timeline-sources">
+              ${(t.sources || []).map(s => `<a href="${s.url}" target="_blank">${s.label}</a>`).join(' | ')}
+            </div>
+          </div>
+        `).join('');
+      } else {
+        container.innerHTML = '<p>Timeline data not loaded.</p>';
+      }
+    });
+  </script>
+</body>
+</html>

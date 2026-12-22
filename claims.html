@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims Table — Human Equality Factcheck</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .claims-table { width: 100%; border-collapse: collapse; }
+    .claims-table th, .claims-table td { padding: 0.75rem; border: 1px solid var(--border); text-align: left; font-size: 0.85rem; }
+    .claims-table th { background: var(--bg-elevated); color: var(--fg); font-weight: 600; }
+    .claims-table tr:hover { background: var(--bg-elevated); }
+    .claims-table a { color: var(--accent); }
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filter-btn { padding: 0.4rem 0.8rem; border: 1px solid var(--border); background: var(--bg-card); color: var(--fg-muted); border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .search-box { width: 100%; padding: 0.6rem 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: var(--fg); margin-bottom: 1rem; font-size: 0.9rem; }
+    .score-badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .score-true { background: rgba(0,212,170,0.2); color: #00d4aa; }
+    .score-partly { background: rgba(245,158,11,0.2); color: #f59e0b; }
+    .score-debatable { background: rgba(239,68,68,0.2); color: #ef4444; }
+    .score-unverified { background: rgba(107,114,128,0.2); color: #6b7280; }
+    .category-tag { display: inline-block; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.7rem; background: var(--bg-elevated); color: var(--fg-muted); margin-right: 0.25rem; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="material-icons">balance</span>
+      Human Equality Factcheck
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="material-icons">home</span>Home</a></li>
+      <li><a href="claims.html" class="active"><span class="material-icons">fact_check</span>Claims</a></li>
+      <li><a href="timeline.html"><span class="material-icons">timeline</span>Timeline</a></li>
+      <li><a href="factors.html"><span class="material-icons">bar_chart</span>Factors</a></li>
+      <li><a href="piechart.html"><span class="material-icons">pie_chart</span>Pie Chart</a></li>
+      <li><a href="religion.html"><span class="material-icons">church</span>Religion</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="chart-header">
+      <h2>Claims Verification Table</h2>
+      <p>104 claims from the lecture, each verified against official sources with individual truthfulness scores.</p>
+    </div>
+
+    <input type="text" class="search-box" id="searchBox" placeholder="Search claims..." oninput="applyFilters()">
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" onclick="setFilter('all')" data-filter="all">All</button>
+      <button class="filter-btn" onclick="setFilter('True')" data-filter="True">True</button>
+      <button class="filter-btn" onclick="setFilter('Partly True')" data-filter="Partly True">Partly True</button>
+      <button class="filter-btn" onclick="setFilter('Debatable')" data-filter="Debatable">Debatable</button>
+      <button class="filter-btn" onclick="setFilter('Interpretive')" data-filter="Interpretive">Interpretive</button>
+      <button class="filter-btn" onclick="setFilter('Unverified')" data-filter="Unverified">Unverified</button>
+    </div>
+
+    <div class="chart-wrapper" style="overflow-x: auto;">
+      <table class="claims-table" id="claimsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Timestamp</th>
+            <th>Claim</th>
+            <th>Assessment</th>
+            <th>Score</th>
+            <th>Category</th>
+            <th>Sources</th>
+          </tr>
+        </thead>
+        <tbody id="claimsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>Claims data verified from: Commonwealth War Graves Commission, British Library archives (IOR), Wikipedia (with citations), academic journals (LSE, NBER, Cambridge Core), government records, parliamentary debates (Hansard), Constituent Assembly transcripts.</p>
+  </footer>
+
+  <script src="shared-data.js"></script>
+  <script>
+    let currentFilter = 'all';
+    let searchTerm = '';
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector(`[data-filter="${f}"]`).classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      searchTerm = document.getElementById('searchBox').value.toLowerCase();
+      const filtered = claims.filter(c => {
+        if (currentFilter !== 'all' && c.assessment !== currentFilter) return false;
+        if (searchTerm && !c.claim.toLowerCase().includes(searchTerm) && !c.assessment.toLowerCase().includes(searchTerm)) return false;
+        return true;
+      });
+      renderClaims(filtered);
+    }
+
+    function renderClaims(list) {
+      const tbody = document.getElementById('claimsBody');
+      tbody.innerHTML = list.map(c => `
+        <tr>
+          <td>${c.num}</td>
+          <td>${c.timestamp || ''}</td>
+          <td>${c.claim}</td>
+          <td><span class="score-badge score-${c.assessment.toLowerCase().replace(' ', '-')}">${c.assessment}</span></td>
+          <td>${c.score}/10</td>
+          <td>${(c.category || []).map(cat => `<span class="category-tag">${cat}</span>`).join('')}</td>
+          <td>${(c.sources || []).map(s => `<a href="${s.url}" target="_blank">${s.label}</a>`).join('<br>')}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

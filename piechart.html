@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pie Chart — Human Equality Factcheck</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .pie-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 2rem; }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+    .legend-color { width: 16px; height: 16px; border-radius: 4px; }
+    .legend-value { font-weight: 600; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="material-icons">balance</span>
+      Human Equality Factcheck
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"><span class="material-icons">home</span>Home</a></li>
+      <li><a href="claims.html"><span class="material-icons">fact_check</span>Claims</a></li>
+      <li><a href="timeline.html"><span class="material-icons">timeline</span>Timeline</a></li>
+      <li><a href="factors.html"><span class="material-icons">bar_chart</span>Factors</a></li>
+      <li><a href="piechart.html" class="active"><span class="material-icons">pie_chart</span>Pie Chart</a></li>
+      <li><a href="religion.html"><span class="material-icons">church</span>Religion</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="chart-header">
+      <h2>Pie Chart — Major to Minor Factors</h2>
+      <p>Factor weights from most to least influential in driving the concept of human equality.</p>
+    </div>
+
+    <div class="chart-wrapper" style="max-width: 600px; margin: 0 auto;">
+      <canvas id="pieChart" width="400" height="400"></canvas>
+    </div>
+
+    <div class="chart-wrapper">
+      <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span class="material-icons">legend_toggle</span> Legend
+      </h3>
+      <div class="pie-legend" id="pieLegend">
+        <!-- Legend rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Pie chart weights reflect the relative importance of each factor in driving the concept of human equality.</p>
+  </footer>
+
+  <script src="shared-data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ctx = document.getElementById('pieChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: pieData.factors.map(f => f.name),
+          datasets: [{
+            data: pieData.factors.map(f => f.value),
+            backgroundColor: pieData.factors.map(f => f.color),
+            borderColor: '#ffffff',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 11 } } },
+            title: { display: true, text: 'Major to Minor Factors', font: { size: 14 } }
+          }
+        }
+      });
+
+      // Render legend
+      const legend = document.getElementById('pieLegend');
+      legend.innerHTML = pieData.factors.map(f => `
+        <div class="legend-item">
+          <div class="legend-color" style="background: ${f.color};"></div>
+          <span>${f.name}</span>
+          <span class="legend-value">${f.value}%</span>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
